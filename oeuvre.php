@@ -6,6 +6,7 @@
     // Si l'URL ne contient pas d'id, on redirige sur la page d'accueil
     if(empty($_GET['id'])) {
         header('Location: index.php');
+        exit;
     }
 
     $requete = $bdd->prepare('SELECT * FROM oeuvres WHERE id = ?');
@@ -13,8 +14,9 @@
     $oeuvre = $requete->fetch();
 
     // Si aucune oeuvre trouvé, on redirige vers la page d'accueil
-    if(is_null($oeuvre)) {
+    if(!$oeuvre) {
         header('Location: index.php');
+        exit;
     }
 ?>
 
