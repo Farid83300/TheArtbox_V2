@@ -51,7 +51,6 @@ yarn.lock
 !/uploads/.gitkeep
 
 # Base de données
-*.sql
 *.sqlite
 *.db
 
